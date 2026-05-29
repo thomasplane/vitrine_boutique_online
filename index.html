@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAW // SECT — OFFICIAL STORE</title>
+    <style>
+        /* --- BRAND IDENTITY & GRAPHIC SYSTEM --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: #ffffff;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Arial Black', sans-serif;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #999;
+        }
+
+        .nav-link { cursor: pointer; transition: color 0.2s; }
+        .nav-link:hover, .nav-link.active { color: #000; }
+
+        .cart-trigger {
+            background: none;
+            border: none;
+            color: #000000;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* --- PAGES SYSTEM --- */
+        .page {
+            display: none;
+            padding: 40px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* --- SHARED ELEMENTS --- */
+        .hero-section {
+            max-width: 900px;
+            margin-bottom: 60px;
+            margin-top: 20px;
+        }
+
+        .hero-section h2 {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero-section p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+            max-width: 600px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 50px 24px;
+        }
+
+        .product-card {
+            grid-column: span 4;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:nth-child(3n+1) { grid-column: span 6; }
+
+        .product-img-wrapper {
+            width: 100%;
+            height: 500px;
+            background-color: #f2f2f4;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .product-img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial Black', sans-serif;
+            font-size: 1.5rem;
+            color: #e2e2e6;
+            text-transform: uppercase;
+        }
+
+        .tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #000000;
+            color: #ffffff;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-price { font-weight: 700; margin: 5px 0 10px 0; }
+
+        .add-to-cart-btn {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* --- STUDIO PAGE SPECIFIC --- */
+        .studio-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .studio-text {
+            padding-right: 40px;
+        }
+
+        .studio-text h3 {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .studio-text p {
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .studio-img-large {
+            width: 100%;
+            height: 700px;
+            background-color: #f2f2f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial Black', sans-serif;
+            color: #ddd;
+        }
+
+        /* --- PANIER --- */
+        .cart-sidebar {
+            position: fixed; top: 0; right: -450px; width: 450px; height: 100%;
+            background-color: #fff; z-index: 200; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-left: 1px solid #eaeaea; display: flex; flex-direction: column;
+        }
+        .cart-sidebar.open { right: 0; }
+        .cart-header { padding: 30px 40px; display: flex; justify-content: space-between; border-bottom: 1px solid #f5f5f5; }
+        .cart-items-list { flex: 1; overflow-y: auto; padding: 40px; }
+        .cart-footer { padding: 40px; border-top: 1px solid #f5f5f5; }
+        .checkout-btn { width: 100%; background: #000; color: #fff; padding: 18px; border: none; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+
+        @media (max-width: 900px) {
+            .studio-layout { grid-template-columns: 1fr; gap: 40px; }
+            .hero-section h2 { font-size: 2.5rem; }
+            .product-card { grid-column: span 6; }
+            .product-card:nth-child(3n+1) { grid-column: span 12; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 onclick="showPage('page-collection')">RAW // SECT</h1>
+        <nav class="nav-links">
+            <span class="nav-link active" onclick="showPage('page-collection')">Collection 01</span>
+            <span class="nav-link" onclick="showPage('page-editions')">Editions</span>
+            <span class="nav-link" onclick="showPage('page-studio')">Studio</span>
+        </nav>
+        <button class="cart-trigger" id="cart-open-btn">
+            BAG (<span id="cart-badge-count">0</span>)
+        </button>
+    </header>
+
+    <div id="page-collection" class="page active">
+        <div class="hero-section">
+            <h2>Objects of<br>Distortion // 2026</h2>
+            <p>Une collection axée sur l'asymétrie urbaine et les volumes denses. Conçu pour le mouvement.</p>
+        </div>
+        <div class="products-grid" id="grid-main"></div>
+    </div>
+
+    <div id="page-editions" class="page">
+        <div class="hero-section">
+            <h2>Limited<br>Drops // Exclusive</h2>
+            <p>Pièces numérotées produites en quantités restreintes. Matières expérimentales et finitions main.</p>
+        </div>
+        <div class="products-grid" id="grid-editions"></div>
+    </div>
+
+    <div id="page-studio" class="page">
+        <div class="hero-section">
+            <h2>The Studio<br>Process // Theory</h2>
+        </div>
+        
+        <div class="studio-layout">
+            <div class="studio-text">
+                <h3>Philosophie du Brut</h3>
+                <p>Le Studio RAW // SECT est un espace de recherche dédié à l'interaction entre le corps humain et l'architecture urbaine.</p>
+                <p>Chaque pièce est développée comme un objet modulaire, capable de s'adapter aux changements de structure et de climat.</p>
+                <p><strong>ZÉRO COMPROMIS.</strong> Nous utilisons des textiles techniques sourcés en Italie et au Japon pour garantir une durabilité industrielle.</p>
+            </div>
+            <div class="studio-img-large">PROCESS_VISUAL_01</div>
+        </div>
+
+        <div class="studio-layout">
+            <div class="studio-img-large">CONSTRUCTION_DETAIL_02</div>
+            <div class="studio-text">
+                <h3>Construction Articulée</h3>
+                <p>L'asymétrie n'est pas qu'esthétique. Elle est pensée pour libérer les points de tension naturels lors de la marche et du mouvement rapide.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header"><h2>Shopping Bag</h2><button onclick="closeCart()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button></div>
+        <div class="cart-items-list" id="cart-items-container"></div>
+        <div class="cart-footer"><div style="display:flex; justify-content:space-between; margin-bottom:20px; font-weight:700;"><span>TOTAL</span><span id="cart-total-price">0.00 €</span></div><button class="checkout-btn">Proceed to checkout</button></div>
+    </div>
+
+    <script>
+        const products = {
+            main: [
+                { id: 1, nom: "Asymmetric Shell Bomber", prix: 120, tag: "Drop 01" },
+                { id: 2, nom: "Raw Denim Baggy Pant", prix: 85, tag: "Standard" },
+                { id: 3, nom: "Heavyweight Boxy Hoodie", prix: 70, tag: "Studio" },
+                { id: 4, nom: "Technical Knit Runner", prix: 110, tag: "Footwear" }
+            ],
+            editions: [
+                { id: 101, nom: "Reflective Parachute Parka", prix: 280, tag: "Limited 1/50" },
+                { id: 102, nom: "Hand-Distressed Vest", prix: 195, tag: "Unique Piece" },
+                { id: 103, nom: "Liquid Chrome T-Shirt", prix: 90, tag: "Special Edition" }
+            ]
+        };
+
+        let panier = JSON.parse(localStorage.getItem('rawSectHubCart')) || [];
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function renderProducts() {
+            // Remplir la page collection
+            document.getElementById('grid-main').innerHTML = products.main.map(p => createCard(p)).join('');
+            // Remplir la page éditions
+            document.getElementById('grid-editions').innerHTML = products.editions.map(p => createCard(p)).join('');
+        }
+
+        function createCard(p) {
+            return `
+                <div class="product-card">
+                    <div class="product-img-wrapper"><span class="tag">${p.tag}</span><div class="product-img-placeholder">IMAGE</div></div>
+                    <div style="text-transform:uppercase; font-size:0.85rem; font-weight:600;">${p.nom}</div>
+                    <div class="product-price">${p.prix.toFixed(2)} €</div>
+                    <button class="add-to-cart-btn" onclick="addToCart(${p.id})">Add to bag</button>
+                </div>
+            `;
+        }
+
+        function addToCart(id) {
+            const allProds = [...products.main, ...products.editions];
+            const p = allProds.find(item => item.id === id);
+            panier.push(p);
+            saveCart();
+            document.getElementById('cart-sidebar').classList.add('open');
+        }
+
+        function saveCart() {
+            localStorage.setItem('rawSectHubCart', JSON.stringify(panier));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-badge-count').innerText = panier.length;
+            const container = document.getElementById('cart-items-container');
+            if (panier.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:#999; font-size:0.8rem; margin-top:20px;">Your bag is empty.</p>`;
+            } else {
+                container.innerHTML = panier.map((item, index) => `
+                    <div style="display:flex; justify-content:space-between; margin-bottom:20px; font-size:0.85rem;">
+                        <div><div style="font-weight:700; text-transform:uppercase;">${item.nom}</div><div>${item.prix.toFixed(2)} €</div></div>
+                        <button onclick="removeFromCart(${index})" style="background:none; border:none; text-decoration:underline; cursor:pointer; color:#999;">Remove</button>
+                    </div>
+                `).join('');
+            }
+            const total = panier.reduce((sum, item) => sum + item.prix, 0);
+            document.getElementById('cart-total-price').innerText = total.toFixed(2) + " €";
+        }
+
+        function removeFromCart(index) {
+            panier.splice(index, 1);
+            saveCart();
+        }
+
+        function closeCart() { document.getElementById('cart-sidebar').classList.remove('open'); }
+        document.getElementById('cart-open-btn').addEventListener('click', () => document.getElementById('cart-sidebar').classList.add('open'));
+        // Réactivation du bouton de paiement
+document.querySelector('.checkout-btn').addEventListener('click', () => {
+    if (panier.length === 0) return alert("Your bag is empty !");
+    alert("Order processed successfully. Thank you for your purchase !");
+    panier = [];
+    saveCart();
+    closeCart();
+});
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
